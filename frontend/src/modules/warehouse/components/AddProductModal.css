@@ -1,0 +1,248 @@
+/* Responsive Compact Mode for small heights or high zoom levels */
+@media (max-height: 850px) {
+  .modal-content {
+    padding: 16px 20px;
+  }
+  .modal-header {
+    margin-bottom: 12px;
+  }
+  .product-form {
+    gap: 8px;
+  }
+  .form-group {
+    gap: 4px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .form-group textarea {
+    height: 50px;
+  }
+  .submit-btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* Modal Overlay */
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Modal Content Box — sized to fit all content exactly without scrolling */
+.modal-content {
+  position: relative;
+  width: 95%;
+  max-width: 530px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 0.8px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Inter', sans-serif;
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 4px;
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0A0A0A;
+  margin: 0;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: #6B7280;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+  border-radius: 6px;
+}
+
+.close-btn:hover {
+  color: #0A0A0A;
+}
+
+/* Form — compact gaps, full width */
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0;
+  overflow: visible;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-row.three-cols .form-group {
+  flex: 1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.form-group.full-width {
+  width: 100%;
+}
+
+/* Labels */
+.form-group label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #344054;
+  margin-bottom: 1px;
+}
+
+/* Inputs, textarea, select */
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: #F3F3F5;
+  border: none;
+  border-radius: 20px;
+  padding: 6.5px 12px;
+  font-size: 13px;
+  color: #101828;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  border-radius: 12px;
+  resize: none;
+  height: 42px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #9CA3AF;
+}
+
+/* Select wrapper */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 32px;
+}
+
+.select-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9CA3AF;
+  pointer-events: none;
+}
+
+/* Footer with submit button */
+.modal-footer {
+  padding: 10px 0 0;
+  flex-shrink: 0;
+}
+
+.submit-btn {
+  background: #155DFC;
+  color: white;
+  border: none;
+  padding: 9px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  letter-spacing: 0.01em;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.submit-btn:hover {
+  background: #0f4bd9;
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

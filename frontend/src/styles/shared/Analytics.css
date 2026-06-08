@@ -1,0 +1,469 @@
+.welcome-text {
+  color: #6a7282;
+  font-size: 15px;
+}
+
+.user-name {
+  font-size: 20px;
+  font-weight: 500;
+  color: #0a0a0a;
+}
+
+
+
+.analytics-icon-wrapper {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.analytics-icon-wrapper svg {
+  width: 22px;
+  height: 22px;
+  color: inherit;
+}
+
+
+/* CARDS */
+.analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 20px 0px;
+}
+
+.analytics-card {
+  background: #fff;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.analytics-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.analytics-card-title {
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.analytics-card-value {
+  font-size: 34px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.analytics-card-description {
+  font-size: 13px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.analytics-card-change {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.positive {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.negative {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Colored cards styles */
+.analytics-card-green .analytics-card-value,
+.analytics-card-green .analytics-icon-wrapper svg {
+  color: #10b981;
+}
+
+.analytics-card-blue .analytics-card-value,
+.analytics-card-blue .analytics-icon-wrapper svg {
+  color: #3b82f6;
+}
+
+.analytics-card-purple .analytics-card-value,
+.analytics-card-purple .analytics-icon-wrapper svg {
+  color: #8b5cf6;
+}
+
+.analytics-card-orange .analytics-card-value,
+.analytics-card-orange .analytics-icon-wrapper svg {
+  color: #f59e0b;
+}
+
+/* FILTER TABS */
+.analytics-filter-tabs {
+  display: flex;
+  position: relative;
+  width: 100%;
+  height: 40px;
+  background: rgba(236, 236, 240, 0.7);
+  border-radius: 16px;
+  margin: 24px auto;
+  padding: 3.5px 3px;
+  box-sizing: border-box;
+  align-items: center;
+}
+
+.analytics-tab {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 8px;
+  gap: 6px;
+  height: 30px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  /* Text Styles */
+  font-family: 'Arial', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  color: #0A0A0A;
+  border: none;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.analytics-tab:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.analytics-tab.analytics-tab-active {
+  background: #FFFFFF;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+  color: #0A0A0A;
+}
+
+/* TAB CONTENT ANIMATIONS */
+.tab-content-wrapper {
+  overflow: hidden;
+}
+
+.tab-content {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding: 0px;
+  min-height: 600px;
+}
+
+.tab-content.active {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+/* CHARTS */
+.analytics-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 0;
+}
+
+/* Performance Charts - Side by Side */
+.performance-charts,
+.financial-charts {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 24px;
+}
+
+.analytics-charts.performance-charts .analytics-chart-box,
+.analytics-charts .analytics-chart-box {
+  min-height: 430px;
+}
+
+.analytics-chart-box {
+  background: #fff;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.6s ease both;
+}
+
+.analytics-chart-box h4 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #0a0a0a;
+}
+
+.analytics-chart-box p {
+  color: #6b7280;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* Bar Chart Styles (General) */
+.analytics-bars {
+  display: flex;
+  gap: 8px;
+  height: 200px;
+  padding: 20px;
+  align-items: flex-end;
+}
+
+.analytics-bar {
+  flex: 1;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.analytics-bar:hover {
+  transform: scaleY(1.05);
+}
+
+.analytics-bar:nth-child(2) {
+  height: 60%;
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.analytics-bar:nth-child(3) {
+  height: 80%;
+}
+
+.analytics-bar:nth-child(4) {
+  height: 45%;
+}
+
+.analytics-bar:nth-child(5) {
+  height: 70%;
+}
+
+.analytics-bar:nth-child(6) {
+  height: 90%;
+}
+
+.analytics-bar-label {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* RADAR CHART */
+.analytics-chart-box .recharts-wrapper {
+  height: 350px !important;
+}
+
+.radar-chart {
+  background: transparent;
+}
+
+.radar-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.radar-svg text {
+  font-weight: 500;
+}
+
+/* DEPARTMENT BARS */
+.department-performance-chart {
+  height: 280px;
+}
+
+.department-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 220px;
+  padding: 20px 10px;
+  justify-content: flex-end;
+}
+
+.dept-bar {
+  position: relative;
+  border-radius: 6px 6px 0 0;
+  transition: all 0.3s ease;
+}
+
+.dept-bar:hover {
+  transform: scale(1.02);
+}
+
+.dept-bar-label {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.bar-value {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}
+
+.dept-bar:hover .bar-value {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Department Colors */
+.sales-bar {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.production-bar {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.quality-bar {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.support-bar {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.hr-bar {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* PLACEHOLDER STYLES */
+.employee-pie {
+  height: 200px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pie-segment {
+  border-radius: 50%;
+  border: 8px solid transparent;
+}
+
+.pie-segment.green {
+  background: conic-gradient(#10b981 0% 50%, #f3f4f6 50% 100%);
+}
+
+.pie-segment.blue {
+  background: conic-gradient(#3b82f6 0% 40%, #f3f4f6 40% 100%);
+  margin-left: 20px;
+}
+
+.growth-line {
+  height: 200px;
+  position: relative;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.growth-line-blue {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 80%;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+
+/* Sales Tab Layout */
+.sales-content .analytics-charts {
+  grid-template-columns: 1fr 1fr;
+}
+
+.sales-content .analytics-chart-box:last-child {
+  grid-column: span 2;
+}
+
+@media (max-width: 992px) {
+  .sales-content .analytics-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .sales-content .analytics-chart-box:last-child {
+    grid-column: span 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+
+  .performance-charts,
+  .financial-charts {
+    grid-template-columns: 1fr !important;
+  }
+
+  .analytics-tab {
+    font-size: 13px;
+  }
+}
+
+/* Layout */
+.analytics {
+  padding-top: 0;
+}
+
+.analytics-main-content {
+  height: 100vh;
+  overflow-y: auto;
+  background: #fafbff;
+  padding-top: 100px;
+}
+
+@media (max-width: 1200px) {
+  .analytics-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .analytics-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

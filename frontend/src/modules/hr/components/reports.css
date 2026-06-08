@@ -1,0 +1,165 @@
+/* Attendance Reports & Analytics — moved from src/styles/modules/hr/reports.css */
+
+@keyframes rpt-fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rpt-barGrow { from { width: 0 !important; opacity: 0; } to { opacity: 1; } }
+
+.rpt-card { background:#FFFFFF; border:0.8px solid rgba(0,0,0,0.1); border-radius:14px; padding:24px; box-sizing:border-box; width:100%; display:flex; flex-direction:column; gap:24px; animation:rpt-fadeUp .4s ease both }
+.rpt-card-title{font-family:'Arial',sans-serif;font-size:16px;font-weight:400;color:#0A0A0A;margin:0}
+.rpt-body{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.rpt-section{display:flex;flex-direction:column;gap:16px}.rpt-section-title{font-family:'Arial',sans-serif;font-size:16px;font-weight:400;color:#0A0A0A;margin:0}
+.rpt-dept-list{display:flex;flex-direction:column;gap:12px}.rpt-dept-item{display:flex;flex-direction:column;gap:4px;animation:rpt-fadeUp .35s ease both}
+.rpt-dept-header{display:flex;justify-content:space-between;align-items:center}.rpt-dept-name,.rpt-dept-pct{font-family:'Arial',sans-serif;font-size:14px;line-height:20px;color:#0A0A0A}
+.rpt-bar-track{width:100%;height:8px;background:#E5E7EB;border-radius:999px;overflow:hidden}
+.rpt-bar-fill{height:8px;border-radius:999px;animation:rpt-barGrow .7s cubic-bezier(.22,1,.36,1) both;transition:width .5s ease}
+.rpt-empty{font-family:'Arial',sans-serif;font-size:14px;color:#9CA3AF}
+.rpt-leave-list{display:flex;flex-direction:column;gap:12px}.rpt-leave-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;animation:rpt-fadeUp .35s ease both;transition:transform .2s ease,box-shadow .2s ease}
+.rpt-leave-item:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+.rpt-leave-type{font-family:'Arial',sans-serif;font-size:14px;line-height:20px}.rpt-leave-used{font-family:'Arial',sans-serif;font-size:16px;line-height:24px;font-weight:500}
+@media (max-width:768px){.rpt-body{grid-template-columns:1fr;gap:24px}}
+/* ================================================
+   Attendance Reports & Analytics — Styles
+   ================================================ */
+
+@keyframes rpt-fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rpt-barGrow {
+  from { width: 0 !important; opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Card ── */
+.rpt-card {
+  background: #FFFFFF;
+  border: 0.8px solid rgba(0, 0, 0, 0.1);
+  border-radius: 14px;
+  padding: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: rpt-fadeUp 0.4s ease both;
+}
+
+.rpt-card-title {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #0A0A0A;
+  margin: 0;
+}
+
+/* ── Two-column body ── */
+.rpt-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+/* ── Section ── */
+.rpt-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rpt-section-title {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #0A0A0A;
+  margin: 0;
+}
+
+/* ── Dept list ── */
+.rpt-dept-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rpt-dept-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: rpt-fadeUp 0.35s ease both;
+}
+
+.rpt-dept-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rpt-dept-name,
+.rpt-dept-pct {
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #0A0A0A;
+}
+
+/* Progress track */
+.rpt-bar-track {
+  width: 100%;
+  height: 8px;
+  background: #E5E7EB;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rpt-bar-fill {
+  height: 8px;
+  border-radius: 999px;
+  animation: rpt-barGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: width 0.5s ease;
+}
+
+.rpt-empty {
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  color: #9CA3AF;
+}
+
+/* ── Leave balance list ── */
+.rpt-leave-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rpt-leave-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+  animation: rpt-fadeUp 0.35s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rpt-leave-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.rpt-leave-type {
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.rpt-leave-used {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .rpt-body { grid-template-columns: 1fr; gap: 24px; }
+}

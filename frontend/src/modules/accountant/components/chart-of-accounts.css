@@ -1,0 +1,450 @@
+.coa-container {
+    padding: 0;
+    background: #F9FAFB;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+}
+
+.coa-container::-webkit-scrollbar,
+.coa-container *::-webkit-scrollbar {
+    display: none;
+}
+
+.coa-container,
+.coa-container * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Header */
+.coa-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coa-header-title h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+    color: #101828;
+    margin-bottom: 4px;
+}
+
+.coa-header-title p {
+    margin: 0;
+    font-size: 16px;
+    color: #4A5565;
+}
+
+.coa-add-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #155DFC;
+    color: #FFF;
+    border: none;
+    border-radius: 25px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.coa-add-btn:active {
+    transform: scale(0.95);
+}
+
+/* Stats Row */
+.coa-stats-row {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.coa-stat-card {
+    flex: 1 1 0;
+    min-width: 158px;
+    background: #FFF;
+    border: 0.8px solid rgba(0, 0, 0, 0.1);
+    border-radius: 14px;
+    padding: 16px 16px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    animation: coaFadeInUp 0.4s ease both;
+}
+
+.coa-stat-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.coa-stat-card:nth-child(2) {
+    animation-delay: 0.10s;
+}
+
+.coa-stat-card:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.coa-stat-card:nth-child(4) {
+    animation-delay: 0.20s;
+}
+
+.coa-stat-card:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.coa-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(21, 93, 252, 0.08);
+    border-color: rgba(21, 93, 252, 0.2);
+}
+
+.coa-stat-card:active {
+    animation: coaCardExpand 0.35s ease forwards;
+    transform: scale(1.03);
+}
+
+.coa-stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coa-stat-title {
+    font-size: 14px;
+    color: #4A5565;
+}
+
+.coa-stat-icon {
+    display: flex;
+}
+
+.coa-stat-value {
+    font-size: 20px;
+    font-weight: 500;
+    color: #101828;
+}
+
+/* Accounts List */
+.coa-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.coa-card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #0A0A0A;
+}
+
+.coa-empty-msg {
+    color: #6A7282;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.coa-list-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.coa-type-group-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.coa-type-group-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #101828;
+}
+
+.coa-account-item {
+    border: 0.8px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #FFF;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    animation: coaFadeInUp 0.4s ease both;
+    animation-delay: 0.3s;
+}
+
+.coa-account-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+.coa-account-item:active {
+    transform: scale(0.995);
+    background: #F9FAFB;
+}
+
+.coa-account-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.coa-account-info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.coa-account-code {
+    font-family: "Consolas", monospace;
+    font-size: 14px;
+    color: #6A7282;
+}
+
+.coa-account-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #101828;
+}
+
+.coa-account-badge {
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.coa-account-category {
+    font-size: 14px;
+    color: #4A5565;
+}
+
+.coa-account-desc {
+    font-size: 14px;
+    color: #6A7282;
+}
+
+.coa-account-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+}
+
+.coa-balance-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.coa-balance-label {
+    font-size: 14px;
+    color: #6A7282;
+}
+
+.coa-balance-value {
+    font-size: 20px;
+    font-weight: 500;
+    color: #101828;
+}
+
+.coa-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 8px;
+    width: 83.2px;
+    height: 32px;
+}
+
+.coa-action-btn {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    width: 37.6px;
+    height: 32px;
+    background: #FFFFFF;
+    border: 0.8px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: none;
+    flex-grow: 0;
+}
+
+.coa-action-btn.edit:hover {
+    background: #F0F1F5;
+}
+
+.coa-action-btn.delete:hover {
+    background: #FFE2E2;
+}
+
+/* Modal */
+.coa-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+@keyframes coaFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes coaCardExpand {
+    0% {
+        box-shadow: 0 0 0 0 rgba(21, 93, 252, 0);
+        border-radius: 14px;
+    }
+
+    40% {
+        box-shadow: 0 8px 32px rgba(21, 93, 252, 0.12);
+        border-radius: 18px;
+    }
+
+    100% {
+        box-shadow: 0 4px 16px rgba(21, 93, 252, 0.06);
+        border-radius: 14px;
+    }
+}
+
+.coa-modal {
+    position: relative;
+    width: 512px;
+    background: #FFFFFF;
+    border: 0.8px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 24px;
+    box-sizing: border-box;
+    animation: coaFadeInUp 0.4s ease both;
+}
+
+.coa-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.coa-modal-title {
+    margin: 0;
+    font-family: "Arial", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #0A0A0A;
+}
+
+.coa-modal-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #6A7282;
+    padding: 0;
+}
+
+.coa-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.coa-form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.coa-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.coa-form-group.flex-1 {
+    flex: 1;
+}
+
+.coa-form-group label {
+    font-family: "Arial", sans-serif;
+    font-size: 14px;
+    color: #0A0A0A;
+}
+
+.coa-input,
+.coa-select,
+.coa-textarea {
+    background: #F3F3F5;
+    border-radius: 25px;
+    border: none;
+    padding: 8px 12px;
+    height: 36px;
+    box-sizing: border-box;
+    font-family: "Arial", sans-serif;
+    font-size: 14px;
+    color: #0A0A0A;
+    outline: none;
+}
+
+.coa-select {
+    appearance: none;
+}
+
+.coa-form-group.balance-width {
+    width: 120px;
+}
+
+.coa-textarea {
+    height: 64px;
+    resize: none;
+}
+
+.coa-submit-btn {
+    width: 100%;
+    height: 36px;
+    background: #155DFC;
+    border-radius: 25px;
+    border: none;
+    font-family: "Arial", sans-serif;
+    font-size: 14px;
+    color: #FFFFFF;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.1s;
+}
+
+.coa-submit-btn:active {
+    transform: scale(0.98);
+}

@@ -1,0 +1,157 @@
+/* ===== Home Page ===== */
+
+.homepage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  background: linear-gradient(135deg, #155DFC 0%, #7563B9 50%, #9810FA 100%);
+  background-size: 200% 200%;
+  animation: homepage__gradientShift 8s ease infinite;
+}
+
+@keyframes homepage__gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---- Logo section ---- */
+.homepage__logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: homepage__fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.homepage__logo {
+  width: 360px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  transition: transform 0.4s ease;
+  margin-bottom: 16px;
+}
+
+.homepage__logo:hover {
+  transform: scale(1.04);
+}
+
+.homepage__tagline {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-align: center;
+}
+
+/* ---- Buttons side by side ---- */
+.homepage__actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  animation: homepage__fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.homepage__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 320px;
+  padding: 24px 44px;
+  border: none;
+  border-radius: 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Job Application – solid white */
+.homepage__btn--job {
+  background: rgba(255, 255, 255, 0.95);
+  color: #155DFC;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.12);
+}
+
+.homepage__btn--job:hover {
+  background: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 42px rgba(0, 0, 0, 0.2);
+}
+
+.homepage__btn--job:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* Login – glass outline */
+.homepage__btn--login {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.homepage__btn--login:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.75);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 42px rgba(0, 0, 0, 0.15);
+}
+
+.homepage__btn--login:active {
+  transform: translateY(-1px);
+}
+
+/* Button icon sizing override */
+.homepage__btn svg {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  flex-shrink: 0;
+}
+
+/* ---- Fade-in animation ---- */
+@keyframes homepage__fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 540px) {
+  .homepage {
+    gap: 48px;
+    padding: 24px;
+  }
+
+  .homepage__logo {
+    width: 200px;
+  }
+
+  .homepage__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .homepage__btn {
+    width: 100%;
+    min-width: auto;
+    padding: 18px 28px;
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,262 @@
+/* Shared auth components - used by all auth pages */
+/* Right auth column */
+.auth-column {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  animation: slideInRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+
+.welcome-box {
+  margin: 0 auto;
+  width: 500px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* Auth card */
+.card.auth-card {
+  background: #fff;
+  width: 520px;
+  height: 520px;
+  border-radius: 15%;
+  padding: 40px 30px;
+  box-shadow: 0 28px 60px rgba(16, 24, 40, 0.25);
+  border: none;
+  position: relative;
+}
+
+.card.auth-card h4 {
+  font-size: 20px;
+  margin: 50px 0px 0px;
+  text-align: center;
+}
+
+.card.auth-card p.text-muted {
+  color: #6b7280;
+  text-align: center;
+}
+
+/* Back button */
+.back-btn {
+  position: absolute;
+  top: 40px;
+  left: 30px;
+  width: 65px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+/* SVG */
+.icon {
+  width: 26px;
+  height: 26px;
+  fill: #636366;
+  transition: all 0.2s ease;
+}
+
+/* hover */
+.back-btn:hover .icon,
+.card-back:hover svg {
+  fill: hsla(221, 97%, 54%, 1);
+  stroke: hsla(221, 97%, 54%, 1);
+}
+
+
+/* Auth header */
+.auth-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  gap: 14px;
+  width: 100%;
+  margin: 60px auto 40px;
+}
+
+.auth-header.reset {
+  padding: 20px;
+  margin: 85px auto 40px;
+}
+
+.auth-header.create {
+  margin: 50px auto 40px;
+  padding: 30px 0px;
+}
+
+.auth-header .title {
+  width: 366px;
+  height: 24px;
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+  text-align: center;
+  color: #0A0A0A;
+}
+
+.auth-header .subtitle {
+  width: 276px;
+  height: 19px;
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
+  text-align: center;
+  color: #4A5565;
+}
+
+/* Form inputs */
+.form-control {
+  height: 52px;
+  border-radius: 999px;
+  border: 1px solid hsla(210, 10%, 92%, 1);
+  box-shadow: none;
+}
+
+.form-control:focus {
+  border: 1px solid hsla(210, 10%, 92%, 1);
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: #c9d4df;
+  font-size: 16px;
+}
+
+.form-label.small {
+  font-size: 13px;
+  color: #141414;
+}
+
+/* Buttons */
+.btn-primary {
+  height: 56px;
+  border-radius: 999px;
+  color: white;
+  background: hsla(221, 97%, 54%, 1);
+  border: none;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.18);
+  font-size: 16px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #625bec;
+  animation: ease-out;
+  transition: 0.3s ease-out;
+}
+
+.btn-primary:disabled {
+  background: hsla(218, 19%, 74%, 1);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+
+.btn-next-disabled {
+  width: 100%;
+  height: 56px;
+  border-radius: 999px;
+  background: hsla(221, 97%, 54%, 1);
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.forgetbtn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  text-align: left;
+
+}
+
+/* Form elements */
+.radio-container {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.radio-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.radio-checkmark {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #9ca3af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* لما يتعمل check */
+.radio-container input:checked+.radio-checkmark {
+  border-color: #6366f1;
+  /* بنفسجي */
+}
+
+/* الدائرة اللي جوه */
+.radio-checkmark::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6366f1;
+  transform: scale(0);
+  transition: transform 0.2s ease;
+}
+
+/* تظهر لما يتعمل check */
+.radio-container input:checked+.radio-checkmark::after {
+  transform: scale(1);
+}
+
+.form-check-label {
+  margin-left: 8px;
+  color: #3b4bd9;
+  font-weight: 600;
+}
+
+
+.d-grid {
+  position: absolute;
+  bottom: 40px;
+  left: 30px;
+  right: 30px;
+}
+
+.mb-3 {
+  margin-bottom: 18px;
+}

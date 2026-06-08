@@ -1,0 +1,286 @@
+/* ── Warehouse Management Page ── */
+.wh-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.wh-add-btn {
+  background: #155DFC;
+  color: #FFFFFF;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+  height: 36px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.wh-add-btn:hover { background: #0f4bd9; }
+
+/* ── Cards Grid ── */
+.wh-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* ── Individual Warehouse Card ── */
+.wh-card {
+  background: #FFFFFF;
+  border: 0.8px solid rgba(0, 0, 0, 0.1);
+  border-radius: 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 16px;
+  transition: box-shadow 0.2s;
+}
+
+.wh-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Card Header */
+.wh-card-header {
+  padding: 24px 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wh-card-icon-wrap {
+  width: 48px;
+  height: 48px;
+  background: #E0E7FF;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wh-card-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wh-card-title {
+  font-size: 20px;
+  font-weight: 400;
+  color: #0A0A0A;
+  margin: 0;
+  line-height: 28px;
+}
+
+.wh-card-location-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wh-card-city {
+  font-size: 14px;
+  color: #4A5565;
+  line-height: 20px;
+}
+
+.wh-badge-active {
+  background: #DCFCE7;
+  color: #008236;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  line-height: 16px;
+}
+
+.wh-badge-inactive {
+  background: #FEF2F2;
+  color: #EF4444;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  line-height: 16px;
+}
+
+/* Card Body */
+.wh-card-body {
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wh-card-address {
+  font-size: 14px;
+  color: #4A5565;
+  margin: 0;
+  line-height: 20px;
+}
+
+/* Manager & Capacity row */
+.wh-card-meta-row {
+  display: flex;
+  gap: 16px;
+}
+
+.wh-card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.wh-meta-icon {
+  color: #99A1AF;
+  flex-shrink: 0;
+}
+
+.wh-meta-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wh-meta-label {
+  font-size: 16px;
+  color: #6A7282;
+  line-height: 24px;
+}
+
+.wh-meta-value {
+  font-size: 16px;
+  color: #101828;
+  line-height: 24px;
+}
+
+/* Phone & Email */
+.wh-card-contact {
+  font-size: 14px;
+  color: #6A7282;
+  line-height: 20px;
+  margin: 0;
+}
+
+/* Storage Utilization */
+.wh-utilization-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wh-util-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wh-util-label {
+  font-size: 14px;
+  color: #4A5565;
+  line-height: 20px;
+}
+
+.wh-util-pct {
+  font-size: 14px;
+  color: #00A63E;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.wh-progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(3, 2, 19, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.wh-progress-fill {
+  height: 100%;
+  background: #155DFC;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.wh-util-bottom {
+  display: flex;
+  justify-content: space-between;
+}
+
+.wh-util-sub {
+  font-size: 12px;
+  color: #6A7282;
+  line-height: 16px;
+}
+
+/* Card Footer Actions */
+.wh-card-actions {
+  padding: 8px 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wh-edit-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  background: #FFFFFF;
+  border: 0.8px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-size: 14px;
+  color: #0A0A0A;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.wh-edit-btn:hover { background: #F9FAFB; }
+
+.wh-delete-btn {
+  width: 37px;
+  height: 32px;
+  background: #FFFFFF;
+  border: 0.8px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #E7000B;
+  transition: background 0.15s;
+}
+
+.wh-delete-btn:hover { background: #FEF2F2; }
+
+/* Empty state */
+.wh-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 0;
+  color: #9CA3AF;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .wh-cards-grid { grid-template-columns: 1fr; }
+}

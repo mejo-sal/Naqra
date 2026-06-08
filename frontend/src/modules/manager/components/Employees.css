@@ -1,0 +1,483 @@
+/* Responsive Modal */
+@media (max-width: 600px) {
+  .emp-modal {
+    max-width: 98vw;
+    width: 99vw;
+    min-height: unset;
+    padding: 12px 6px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .emp-modal {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+}
+/* ================================================
+   Employee Management — Styles + Animations
+   (Shared with HR Module)
+   ================================================ */
+
+/* ── Keyframes ─────────────────────────────────── */
+@keyframes emp-fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes emp-card-pop {
+  0%   { box-shadow: 0 0 0 0 rgba(99,102,241,0); border-radius: 16px; }
+  45%  { box-shadow: 0 10px 36px rgba(99,102,241,0.18); border-radius: 22px; }
+  100% { box-shadow: 0 4px 14px rgba(99,102,241,0.10); border-radius: 16px; }
+}
+
+@keyframes emp-row-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Page heading ─────────────────────────────── */
+.emp-heading {
+  font-family: 'Arial', sans-serif;
+  font-size: 20px;
+  line-height: 30px;
+  color: #0A0A0A;
+  margin: 0 0 4px;
+  font-weight: 400;
+}
+
+.emp-subheading {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #4A5565;
+  margin: 0 0 24px;
+  font-weight: 400;
+}
+
+/* ── Stat Cards ───────────────────────────────── */
+.emp-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.emp-stat-card {
+  background: #FFFFFF;
+  border: 0.8px solid rgba(99, 102, 241, 0.15);
+  border-radius: 16px;
+  padding: 16px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  animation: emp-fadeInUp 0.38s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              border-color 0.2s ease, border-radius 0.25s ease;
+  will-change: transform;
+  min-width: 0;
+}
+
+.emp-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(99,102,241,0.12);
+  border-color: rgba(99,102,241,0.3);
+}
+
+.emp-stat-card:active {
+  animation: emp-card-pop 0.35s ease forwards;
+  transform: scale(1.03);
+}
+
+.emp-stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.emp-stat-label {
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  color: #0A0A0A;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.emp-stat-icon-wrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.emp-stat-card:hover .emp-stat-icon-wrap {
+  transform: rotate(8deg) scale(1.1);
+}
+
+.emp-stat-value {
+  font-family: 'Arial', sans-serif;
+  font-size: 20px;
+  line-height: 24px;
+  color: #0A0A0A;
+  font-weight: 400;
+}
+
+/* ── Tabs ─────────────────────────────────────── */
+.emp-tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px 6px;
+  gap: 2px;
+  background: rgba(236, 236, 240, 0.7);
+  border-radius: 16px;
+  width: fit-content;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.emp-tab-btn {
+  padding: 4px 20px;
+  height: 29px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #0A0A0A;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.emp-tab-btn:hover {
+  background: rgba(255,255,255,0.6);
+}
+
+.emp-tab-btn:active {
+  transform: scale(0.96);
+}
+
+.emp-tab-btn--active {
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* ── Directory Card ───────────────────────────── */
+.emp-directory-card {
+  background: #FFFFFF;
+  border: 0.8px solid rgba(0,0,0,0.1);
+  border-radius: 14px;
+  padding: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  animation: emp-fadeInUp 0.4s ease 0.2s both;
+}
+
+.emp-directory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.emp-directory-title {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  color: #0A0A0A;
+  font-weight: 400;
+  margin: 0;
+}
+
+.emp-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #155DFC;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 18px;
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.emp-add-btn:hover {
+  background: #1251D9;
+  box-shadow: 0 4px 14px rgba(21,93,252,0.3);
+  transform: translateY(-1px);
+}
+
+.emp-add-btn:active {
+  transform: scale(0.96) translateY(0);
+  box-shadow: none;
+}
+
+/* ── Search ───────────────────────────────────── */
+.emp-search-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.emp-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.emp-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 4px 16px 4px 40px;
+  background: #F3F3F5;
+  border: none;
+  border-radius: 25px;
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  color: #0A0A0A;
+  outline: none;
+  box-sizing: border-box;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.emp-search-input::placeholder {
+  color: #717182;
+}
+
+.emp-search-input:focus {
+  background: #EBEBEE;
+  box-shadow: 0 0 0 2px rgba(21,93,252,0.15);
+}
+
+/* ── Employee List ────────────────────────────── */
+.emp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emp-empty {
+  text-align: center;
+  padding: 40px 0;
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  color: #9CA3AF;
+}
+
+/* ── Employee Row ─────────────────────────────── */
+.emp-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px;
+  border: 0.8px solid #E5E7EB;
+  border-radius: 10px;
+  cursor: pointer;
+  animation: emp-row-in 0.35s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              border-color 0.2s ease, border-radius 0.25s ease,
+              background 0.15s ease;
+  will-change: transform;
+}
+
+.emp-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  border-color: rgba(99,102,241,0.2);
+  background: #FAFBFF;
+}
+
+.emp-row-left {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Avatar ───────────────────────────────────── */
+.emp-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2B7FFF 0%, #AD46FF 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.emp-row:hover .emp-avatar {
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px rgba(43,127,255,0.35);
+}
+
+/* ── Info block ───────────────────────────────── */
+.emp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.emp-name-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.emp-name {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #101828;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.emp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-family: 'Arial', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  transition: transform 0.15s ease;
+}
+
+.emp-row:hover .emp-badge {
+  transform: translateY(-1px);
+}
+
+.emp-position {
+  font-family: 'Arial', sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  color: #4A5565;
+  font-weight: 400;
+}
+
+/* ── Contact row ──────────────────────────────── */
+.emp-contact-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.emp-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Arial', sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  color: #6A7282;
+  white-space: nowrap;
+}
+
+/* ── 3-dot action button ─────────────────────── */
+.emp-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: #0A0A0A;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.emp-action-btn:hover {
+  background: #F3F4F6;
+}
+
+.emp-action-btn:active {
+  transform: scale(0.88);
+  background: #E5E7EB;
+}
+
+@media (max-width: 1024px) {
+  .emp-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .emp-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* ================================================
+   Add Employee Modal (Standard Version)
+   ================================================ */
+
+
+.emp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0;
+}
+
+.emp-modal {
+  position: relative;
+  width: 95%;
+  max-width: 512px;
+  background: #FFFFFF;
+  border: 0.8px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-radius: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Inter', sans-serif;
+}

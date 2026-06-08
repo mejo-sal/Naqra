@@ -1,0 +1,162 @@
+/* ========= merged from App.css (partial), global.css, index.css ========= */
+/* Global reset and base */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  scrollbar-width: none;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* App layout only */
+
+/* Main layout */
+.container-fluid.min-vh-100 {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #155DFC 0%, #7563B9 50.31%, #9810FA 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.row.g-0 {
+  height: 100vh;
+}
+
+/* Global resets, typography, utilities */
+/* OTP Shake Animation */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Base from index.css */
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+a { font-weight: 500; color: #646cff; text-decoration: inherit; }
+a:hover { color: #535bf2; }
+
+body { margin: 0; min-width: 320px; min-height: 100vh; background-color: #f8fafc; }
+
+h1 { font-size: 3.2em; line-height: 1.1; }
+
+button {
+  border-radius: 8px; border: 1px solid transparent; padding: 0.6em 1.2em;
+  font-size: 1em; font-weight: 500; font-family: inherit; background-color: #1a1a1a; cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover { border-color: #646cff; }
+
+@media (prefers-color-scheme: light) {
+  :root { color: #213547; background-color: #ffffff; }
+  a:hover { color: #747bff; }
+  button { background-color: #f9f9f9; }
+}
+
+/* Responsive - layout only */
+@media (max-width: 991px) {
+  .left-panel { display: none; position: static; width: auto; padding: 24px; }
+  .auth-column { position: static; width: auto; padding: 12px; }
+}
+@media (max-width: 1316px) {
+  .left-panel .subtitle { font-size: 20px; }
+}
+
+/* Icon fixes */
+svg { display: inline-block !important; vertical-align: middle; flex-shrink: 0; width: 1em; height: 1em; min-width: 16px; min-height: 16px; }
+
+/* End merged */
+/* Global resets, typography, utilities */
+
+/* Reset */
+* {
+  box-sizing: border-box;
+}
+
+/* Base */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* OTP Shake Animation */
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-5px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Responsive utilities */
+@media (max-width: 991px) {
+  .left-panel {
+    display: none;
+    position: static;
+    width: auto;
+    padding: 24px;
+  }
+
+  .auth-column {
+    position: static;
+    width: auto;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .left-panel {
+    display: none;
+  }
+}
+
+/* Icon fixes */
+svg {
+  display: inline-block !important;
+  vertical-align: middle;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  min-width: 16px;
+  min-height: 16px;
+}
