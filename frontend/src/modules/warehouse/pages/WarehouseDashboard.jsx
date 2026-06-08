@@ -20,7 +20,7 @@ import ProductManagement from '../components/ProductManagement';
 import WarehouseManagement from '../components/WarehouseManagement';
 import StockMovement from '../components/StockMovement';
 import PurchaseOrders from '../components/PurchaseOrders';
-import '../../../styles/modules/warehouse/WarehouseDashboard.css';
+import '../components/WarehouseDashboard.css';
 import { InventoryProvider, useInventory } from '../context/InventoryContext';
 
 const DashboardContent = () => {
